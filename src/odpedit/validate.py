@@ -194,7 +194,8 @@ def _build_soffice_cmd(
         fmt,
         "--outdir",
         str(outdir),
-        str(src),
+        # Absolute, so a file named like an option is always read as a path.
+        str(Path(src).resolve()),
     ]
 
 
